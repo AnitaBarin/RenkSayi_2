@@ -7,6 +7,7 @@ import android.content.pm.ActivityInfo;
 import android.graphics.Color;
 import android.media.MediaPlayer;
 import android.os.Bundle;
+import android.os.CountDownTimer;
 import android.os.Vibrator;
 import android.view.View;
 import android.view.ViewGroup;
@@ -26,7 +27,7 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 public class Oyunum extends AppCompatActivity {
-    String myPlace;
+    String myPlace,zorlukDeger;
     GridView gridviewBeginner,gridView;
     int screenWidth, screenHeight,bittiMi,geriMi,end;
     Integer[] imageRandomSayi = {R.drawable.button_base};
@@ -131,6 +132,8 @@ public class Oyunum extends AppCompatActivity {
             @Override
             public void run() {
 
+
+
                 gridviewBeginner.post(new Runnable() {
                     @Override
                     public void run() {
@@ -168,6 +171,30 @@ public class Oyunum extends AppCompatActivity {
         difference= Integer.valueOf((int) Math.pow(2,(Integer.valueOf(1)+2)));
 
         timer0. scheduleTimer(difference); // 1000 = 1 second.
+
+        //////
+        TextView ttttt= new TextView(this);
+        ttttt.setTextSize(100);
+        ttttt.setTextColor(Color.RED);
+        LinearLayout.LayoutParams tl= new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+        addContentView(ttttt,tl);
+        new CountDownTimer(difference*1000,1000) {
+
+            // 2. parametrede girilen (1000) saniyede bir aşağıdaki işlem yapılsın.
+            @Override
+            public void onTick(long l) {
+                // Her 1 saniyede bir TextView'a kalan değer yazdırılısın.
+                // Milisaniye türünden gözükmesin diye 1000'e bölüyoruz.
+                ttttt.setText(""+l/1000);
+            }
+
+            // Geriye sayım işlemi bittiğinde yapılacak işlem.
+            @Override
+            public void onFinish() {
+                Toast.makeText(Oyunum.this,"bitti", Toast.LENGTH_SHORT);
+                //Toast.makeText(this, "Sayım Bitti!", Toast.LENGTH_SHORT).show();
+            }
+        }.start();
 
 
 

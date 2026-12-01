@@ -7,6 +7,27 @@
     <string name="next">Next</string>
     <string name="previous">Previous</string>
 
+    <!-- Oyun sonucu mesajları (domain.GameStatus) -->
+    <string name="game_status_won">Tebrikler, başardınız</string>
+    <string name="game_status_lost_wrong">Başarısız, hakkınız bitti</string>
+    <string name="game_status_lost_time">Başarısız, tümünü bulamadınız</string>
+
+    <!-- Compose oyun ekranı (ui.GameScreen) -->
+    <string name="game_level_label">Zorluk</string>
+    <string name="game_pattern_label">Desen</string>
+    <string name="game_pattern_linear">Doğrusal</string>
+    <string name="game_pattern_reverse_linear">Ters doğrusal</string>
+    <string name="game_pattern_helix">Sarmal</string>
+    <string name="game_pattern_diagonal">Çapraz</string>
+    <string name="game_start">Başla</string>
+    <string name="game_target">Bul: %1$d</string>
+    <string name="game_time">Süre: %1$.1f sn</string>
+    <string name="game_wrong">Hata: %1$d/%2$d</string>
+    <string name="game_score">Puan: %1$d</string>
+    <string name="game_play_again">Tekrar oyna</string>
+    <string name="game_close">Kapat</string>
+    <string name="game_hint">Zorluk ve desen seçip Başla\'ya dokunun</string>
+
     <string name="lorem_ipsum">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam in scelerisque sem. Mauris
         volutpat, dolor id interdum ullamcorper, risus dolor egestas lectus, sit amet mattis purus
